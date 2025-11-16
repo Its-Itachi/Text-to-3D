@@ -2,17 +2,18 @@
 
 import streamlit as st
 from PIL import Image
-from utils import generate_image  # your text→image generator
+from utils import generate_image
 from model import preprocess_image, run_triposr
 import os
 
 st.set_page_config(page_title="Text → Image → 3D", layout="centered")
-st.title("Text → Image → 3D (Local TripoSR)")
+st.title("Text → Image → 3D")
 
 prompt = st.text_area("Enter prompt:", "A cute futuristic robot")
 
 if st.button("Generate"):
     try:
+        # --- SDXL IMAGE GENERATION ---
         st.info("Generating SDXL image...")
         img_result = generate_image(prompt)
 
@@ -21,20 +22,19 @@ if st.button("Generate"):
         else:
             img = img_result
 
-        st.image(img, caption="Generated SDXL Image", width=400)
+        st.image(img, caption="Generated Image", width=400)
 
-        st.info("Preprocessing image for TripoSR...")
+        # --- PREPROCESSING (hidden) ---
         clean_img = preprocess_image(img)
-        st.image(clean_img, caption="Preprocessed Image", width=400)
 
-        st.info("Running local TripoSR...")
-        # You can change 'obj' to 'ply' or 'glb' if needed
+        # --- RUNNING TRIPOSR ---
+        st.info("Running TripoSR...")
         mesh_path = run_triposr(clean_img, output_format="obj")
 
         st.success("3D model ready!")
 
+        # --- DOWNLOAD SECTION ---
         if os.path.exists(mesh_path):
-            st.info(f"Model saved at: {mesh_path}")
             with open(mesh_path, "rb") as f:
                 st.download_button(
                     label=f"Download 3D Model ({os.path.splitext(mesh_path)[1]})",
