@@ -18,17 +18,7 @@ MODEL_ENDPOINT = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai
 
 
 def generate_image(prompt: str, output_path: str = "sdxl.png") -> str:
-    """
-    Generate an image from a text prompt using Cloudflare SDXL and save as PNG.
-    Handles both JSON (base64) or raw PNG bytes responses.
-
-    Args:
-        prompt (str): Text prompt for image generation.
-        output_path (str): Path to save PNG.
-
-    Returns:
-        str: Path to saved image.
-    """
+   
     headers = {
         "Authorization": f"Bearer {API_TOKEN}",
         "Content-Type": "application/json"

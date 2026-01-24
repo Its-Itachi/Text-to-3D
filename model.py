@@ -7,27 +7,13 @@ from PIL import Image
 import subprocess
 
 def preprocess_image(img: Image.Image) -> Image.Image:
-    """
-    Preprocess the PIL image for TripoSR.
-    Converts to RGB, resizes if needed, etc.
-    """
+  
     if img.mode != "RGB":
         img = img.convert("RGB")
-    # Optional: resize image to 512x512 if needed
-    # img = img.resize((512, 512))
     return img
 
 def run_triposr(img: Image.Image, output_format: str = "obj") -> str:
-    """
-    Runs TripoSR on the preprocessed image and returns the path to the 3D model.
-
-    Args:
-        img: Preprocessed PIL Image
-        output_format: 'obj', 'ply', or 'glb'
-
-    Returns:
-        Path to the generated 3D model file
-    """
+   
     tmp_dir = tempfile.mkdtemp()
     input_path = os.path.join(tmp_dir, "input.png")
     img.save(input_path)

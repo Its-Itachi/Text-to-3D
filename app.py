@@ -13,7 +13,7 @@ prompt = st.text_area("Enter prompt:", "A cute futuristic robot")
 
 if st.button("Generate"):
     try:
-        # --- SDXL IMAGE GENERATION ---
+        #  SDXL IMAGE GENERATION 
         st.info("Generating SDXL image...")
         img_result = generate_image(prompt)
 
@@ -24,16 +24,16 @@ if st.button("Generate"):
 
         st.image(img, caption="Generated Image", width=400)
 
-        # --- PREPROCESSING (hidden) ---
+        #  PREPROCESSING 
         clean_img = preprocess_image(img)
 
-        # --- RUNNING TRIPOSR ---
+        #  RUNNING TRIPOSR 
         st.info("Running TripoSR...")
         mesh_path = run_triposr(clean_img, output_format="obj")
 
         st.success("3D model ready!")
 
-        # --- DOWNLOAD SECTION ---
+        #  DOWNLOAD SECTION 
         if os.path.exists(mesh_path):
             with open(mesh_path, "rb") as f:
                 st.download_button(
