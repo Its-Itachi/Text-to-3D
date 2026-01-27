@@ -1,6 +1,13 @@
 # 🧊 AI-Powered Text-to-3D Model Generation
 
-A GenAI-powered web application that converts **natural language text prompts into 3D models** using a multi-stage AI pipeline. The application leverages **text-to-image generation** followed by **image-to-3D reconstruction**, delivered through an interactive web interface.
+A **GenAI-powered web application** that converts **natural language text prompts into 3D models** using a multi-stage AI pipeline.  
+The system first generates an image from text and then reconstructs a **3D mesh** from that image, all through an interactive web interface.
+
+---
+
+## 🎥 Demo Video
+
+https://github.com/user-attachments/assets/a6ae4a21-3631-448a-ab72-3b5799db0f93
 
 ---
 
@@ -10,24 +17,29 @@ A GenAI-powered web application that converts **natural language text prompts in
   - Text → Image (SDXL)
   - Image → 3D Mesh (TripoSR)
 - **Input**: Natural language text prompt  
-- **Output**: 3D model (`.obj`, `.glb`, etc.)
+- **Output**: 3D model files (`.obj`, `.glb`, etc.)
 
 ---
 
 ## 🔍 Core Components
 
-- **Text-to-Image**: SDXL (via Cloudflare Workers AI)
-- **Image-to-3D**: TripoSR (single-image 3D reconstruction)
-- **Interface**: Streamlit Web Application
-  
+- **Text-to-Image Generation**  
+  SDXL model accessed via Cloudflare Workers AI.
+
+- **Image-to-3D Reconstruction**  
+  TripoSR for single-image 3D mesh reconstruction.
+
+- **User Interface**  
+  Streamlit-based interactive web application.
+
 ---
 
 ## ⚙️ Enhancements
 
 - Automatic preprocessing of generated images  
-- Temporary file management for intermediate outputs  
-- Support for multiple 3D file formats  
-- Modular pipeline for easy extension  
+- Temporary file handling for intermediate pipeline outputs  
+- Support for multiple 3D export formats  
+- Modular pipeline design for easy extension  
 - Streamlit-controlled execution flow  
 - GPU-accelerated inference support (recommended)
 
@@ -67,7 +79,7 @@ python -m venv venv
 venv\Scripts\Activate.ps1
 ```
 
-Or:
+or
 
 ```bash
 venv\Scripts\activate
@@ -85,9 +97,11 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 5️⃣ Configure Environment Variables (Cloudflare SDXL)
+---
 
-Using environment variables:
+## 🔑 Environment Configuration (SDXL)
+
+Set Cloudflare credentials using environment variables:
 
 ```bash
 CF_ACCOUNT_ID=your_account_id
@@ -100,13 +114,15 @@ Or via Streamlit secrets:
 .streamlit/secrets.toml
 ```
 
-### 6️⃣ Run the Streamlit App
+---
+
+## ▶ Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-### 7️⃣ Open Your Browser
+Open in browser:
 
 ```text
 http://localhost:8501
@@ -133,27 +149,27 @@ temp/
 
 ## 👤 Author
 
-**Name**: Jayesh Dethe
+**Jayesh Dethe**
 
-**GitHub**: [@Its-Itachi](https://github.com/Its-Itachi)
+GitHub: [https://github.com/Its-Itachi](https://github.com/Its-Itachi)
 
 ---
 
 ## ⭐ Support
 
-If you find this project useful, please:
+If you find this project useful:
 
-* ⭐ Star the repository on GitHub
-* 📢 Share with friends and peers
+* ⭐ Star the repository
+* 📢 Share it with peers
 * 🔔 Follow for more AI + 3D projects
 
 ---
 
 ## 📝 Notes
 
-* GPU is strongly recommended for faster 3D reconstruction.
-* Output quality depends heavily on the generated image.
-* Complex prompts may produce noisy meshes.
+* GPU is strongly recommended for faster 3D reconstruction
+* Output quality depends heavily on the generated image
+* Complex prompts may produce noisy or incomplete meshes
 
 ---
 
